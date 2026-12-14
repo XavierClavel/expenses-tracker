@@ -12,6 +12,7 @@ import com.xavierclavel.routes.setupSummaryController
 import com.xavierclavel.routes.setupTagController
 import com.xavierclavel.routes.setupTrendController
 import com.xavierclavel.routes.setupUserController
+import com.xavierclavel.routes.setupWrappedController
 import io.ktor.server.application.Application
 import io.ktor.server.auth.authenticate
 import io.ktor.server.routing.routing
@@ -31,6 +32,7 @@ fun Application.serveRoutes() {
             setupAccountController()
             setupAccountReportController()
             setupInvestmentController()
+            setupWrappedController()
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.xavierclavel.bankable.summary
 
+import com.xavierclavel.bankable.wrapped.WrappedBanner
+import com.xavierclavel.bankable.wrapped.WrappedViewModel
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -190,6 +192,7 @@ fun SummaryScreen(
     viewModel: SummaryViewModel,
     categoriesViewModel: CategoriesViewModel,
     expensesViewModel: ExpensesViewModel,
+    wrappedViewModel: WrappedViewModel,
     navController: NavController,
 ) {
     // Refresh summary every time this screen is resumed (e.g. returning from expense edit)
@@ -315,6 +318,16 @@ fun SummaryScreen(
         }
 
         Column(modifier = Modifier.padding(horizontal = ScreenGutter)) {
+            wrappedViewModel.availableYear?.let { year ->
+                WrappedBanner(
+                    year = year,
+                    onClick = {
+                        wrappedViewModel.prepare(year)
+                        navController.navigate("wrapped")
+                    },
+                    modifier = Modifier.padding(bottom = 16.dp),
+                )
+            }
             // ── Date navigation ────────────────────────────────────────────
             val locale = LocalAppLocale.current
             Row(

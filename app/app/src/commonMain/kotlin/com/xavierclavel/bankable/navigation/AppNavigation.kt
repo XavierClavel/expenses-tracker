@@ -90,6 +90,8 @@ import com.xavierclavel.bankable.tags.TagViewScreen
 import com.xavierclavel.bankable.tags.TagsViewModel
 import com.xavierclavel.bankable.trends.TrendsScreen
 import com.xavierclavel.bankable.trends.TrendsViewModel
+import com.xavierclavel.bankable.wrapped.WrappedScreen
+import com.xavierclavel.bankable.wrapped.WrappedViewModel
 import com.xavierclavel.bankable.ui.theme.Mint
 import com.xavierclavel.bankable.ui.theme.MintContainer
 import com.xavierclavel.bankable.ui.theme.NightBackground
@@ -170,6 +172,7 @@ private fun MainNavGraphContent(authViewModel: AuthViewModel) {
     val trendsViewModel: TrendsViewModel = viewModel()
     val tagsViewModel: TagsViewModel = viewModel()
     val recurringExpensesViewModel: RecurringExpensesViewModel = viewModel()
+    val wrappedViewModel: WrappedViewModel = viewModel()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
@@ -191,6 +194,7 @@ private fun MainNavGraphContent(authViewModel: AuthViewModel) {
                     expensesViewModel,
                     categoriesViewModel,
                     tagsViewModel,
+                    wrappedViewModel,
                     navController,
                 )
             }
@@ -286,7 +290,10 @@ private fun MainNavGraphContent(authViewModel: AuthViewModel) {
                 IconPickerScreen(categoriesViewModel, navController)
             }
             composable("summary") {
-                SummaryScreen(summaryViewModel, categoriesViewModel, expensesViewModel, navController)
+                SummaryScreen(summaryViewModel, categoriesViewModel, expensesViewModel, wrappedViewModel, navController)
+            }
+            composable("wrapped") {
+                WrappedScreen(wrappedViewModel, navController)
             }
             composable("trends") {
                 TrendsScreen(trendsViewModel, categoriesViewModel)
