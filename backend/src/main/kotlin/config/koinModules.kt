@@ -14,6 +14,7 @@ import com.xavierclavel.services.SummaryService
 import com.xavierclavel.services.TagService
 import com.xavierclavel.services.TrendService
 import com.xavierclavel.services.UserService
+import com.xavierclavel.services.WrappedService
 import org.koin.dsl.module
 
 val config = prodConfig()
@@ -34,4 +35,5 @@ val koinModules = module {
     single { AccountService() }
     single { AccountReportService() }
     single { InvestmentService() }
+    single { WrappedService() }
 }

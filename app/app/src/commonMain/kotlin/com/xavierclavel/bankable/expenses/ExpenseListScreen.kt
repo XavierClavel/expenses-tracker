@@ -102,6 +102,8 @@ import com.xavierclavel.bankable.ui.NightCard
 import com.xavierclavel.bankable.ui.NightFab
 import com.xavierclavel.bankable.ui.ScreenGutter
 import com.xavierclavel.bankable.ui.ScreenHeader
+import com.xavierclavel.bankable.wrapped.WrappedBanner
+import com.xavierclavel.bankable.wrapped.WrappedViewModel
 import com.xavierclavel.bankable.ui.SectionLabel
 import com.xavierclavel.bankable.ui.TagPickerDialog
 import com.xavierclavel.bankable.ui.amountColor
@@ -129,6 +131,7 @@ fun ExpenseListScreen(
     viewModel: ExpensesViewModel,
     categoriesViewModel: CategoriesViewModel,
     tagsViewModel: TagsViewModel,
+    wrappedViewModel: WrappedViewModel,
     navController: NavController,
 ) {
     val expenses by viewModel.expenses.collectAsState()
@@ -354,6 +357,20 @@ fun ExpenseListScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(start = ScreenGutter, top = 4.dp, end = ScreenGutter, bottom = 96.dp),
                 ) {
+                    // Shown in season until the story has been opened once; it stays on Summary after.
+                    val wrappedYear = wrappedViewModel.availableYear
+                    if (wrappedYear != null && !wrappedViewModel.seen && !selectionMode) {
+                        item(key = "wrapped_banner") {
+                            WrappedBanner(
+                                year = wrappedYear,
+                                onClick = {
+                                    wrappedViewModel.prepare(wrappedYear)
+                                    navController.navigate("wrapped")
+                                },
+                                modifier = Modifier.padding(bottom = 12.dp),
+                            )
+                        }
+                    }
                     item(key = "search_header") {
                         SearchBar(
                             query = viewModel.searchQuery,

@@ -76,7 +76,7 @@ private fun presentToast(message: String) {
     }
 }
 
-private fun keyWindow(): UIWindow? {
+internal fun keyWindow(): UIWindow? {
     val scenes = UIApplication.sharedApplication.connectedScenes
     val windows = scenes.filterIsInstance<UIWindowScene>().flatMap { it.windows.filterIsInstance<UIWindow>() }
     return windows.firstOrNull { it.isKeyWindow() } ?: windows.firstOrNull()

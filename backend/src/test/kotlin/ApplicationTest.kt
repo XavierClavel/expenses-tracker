@@ -18,6 +18,7 @@ import com.xavierclavel.services.SummaryService
 import com.xavierclavel.services.TagService
 import com.xavierclavel.services.TrendService
 import com.xavierclavel.services.UserService
+import com.xavierclavel.services.WrappedService
 import com.xavierclavel.utils.login
 import com.xavierclavel.utils.logout
 import io.ktor.client.HttpClient
@@ -71,6 +72,7 @@ abstract class ApplicationTest: KoinTest {
                 single { AccountService() }
                 single { AccountReportService() }
                 single { InvestmentService() }
+                single { WrappedService() }
             }
 
             startKoin {

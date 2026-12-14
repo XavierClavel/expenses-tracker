@@ -30,3 +30,10 @@ val ChartNeutral = Color(0xFFDDE0E6)
 val Danger = Color(0xFFF58BA0)
 val DangerContainer = Color(0xFF3A1F27)
 val DangerBorder = Color(0xFF6E3442)
+
+// Wrapped: louder colours for the year-in-review story, used only there.
+val WrappedViolet = Color(0xFF6C4DFF)
+val WrappedPink = Color(0xFFFF5FA8)
+val WrappedOrange = Color(0xFFFF8A3D)
+val WrappedYellow = Color(0xFFFFD84D)
+val WrappedDeep = Color(0xFF12082E)
